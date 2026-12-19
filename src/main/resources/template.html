@@ -3,50 +3,149 @@
 <head>
     <meta charset="UTF-8" />
     <style>
+        @page {
+            size: 380px 720px;
+            margin: 0;
+        }
         @font-face {
             font-family: 'CustomFont';
             src: url('ofont.ru_Roboto.ttf');
         }
         body {
             font-family: 'CustomFont', sans-serif;
-            width: 320px;
-            border: 2px dashed #444;
-            padding: 20px;
-            background-color: #fafafa;
+            background-color: #eef4fb;
+            margin: 0;
+            padding: 18px;
+            color: #102a43;
         }
-        .watermark {
-            color: #d32f2f;
+        .card {
+            background-color: #ffffff;
+            border-radius: 18px;
+            padding: 22px 18px;
+            border: 1px solid #bcccdc;
+        }
+        .disclaimer {
+            background-color: #e6f0ff;
+            color: #004494;
+            border: 1px solid #99c2ff;
+            border-radius: 8px;
+            padding: 7px;
+            font-size: 10px;
             font-weight: bold;
             text-align: center;
-            border: 2px solid #d32f2f;
-            padding: 6px;
-            margin-bottom: 15px;
-            font-size: 12px;
+            margin-bottom: 16px;
         }
-        h2 {
+        .header {
             text-align: center;
-            margin: 5px 0 15px 0;
-            color: #2e7d32;
+            margin-bottom: 12px;
         }
-        .row {
-            margin-bottom: 10px;
-            font-size: 14px;
+        .bank-name {
+            font-size: 17px;
+            font-weight: bold;
+            color: #0b5ed7;
+        }
+        .status-badge {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 12px;
+            margin-top: 8px;
         }
         .amount {
-            font-size: 22px;
+            font-size: 28px;
             font-weight: bold;
             text-align: center;
-            margin: 20px 0;
-            color: #000;
+            color: #0f172a;
+            margin: 14px 0 18px 0;
+        }
+        .divider {
+            border-top: 1px dashed #cbd5e1;
+            margin: 14px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 7px 0;
+            font-size: 12px;
+            vertical-align: top;
+        }
+        .label {
+            color: #64748b;
+            width: 42%;
+        }
+        .value {
+            color: #0f172a;
+            font-weight: bold;
+            text-align: right;
+            width: 58%;
+            word-break: break-word;
+        }
+        .footer {
+            text-align: center;
+            font-size: 10px;
+            color: #94a3b8;
+            margin-top: 18px;
         }
     </style>
 </head>
 <body>
-    <div class="watermark">СУВЕНИРНЫЙ ЧЕК / НЕ ЯВЛЯЕТСЯ ПЛАТЕЖНЫМ ДОКУМЕНТОМ</div>
-    <h2>БАНК «МЕЧТА»</h2>
-    <div class="amount">+ {{AMOUNT}} ₽</div>
-    <div class="row"><strong>Получатель:</strong> {{NAME}}</div>
-    <div class="row"><strong>Дата и время:</strong> {{DATE}}</div>
-    <div class="row"><strong>Статус:</strong> Успешный розыгрыш</div>
+    <div class="card">
+        <div class="disclaimer"></div>
+        
+        <div class="header">
+            <div class="bank-name">БАНК «МЕЧТА»</div>
+            <div class="status-badge">✓ Операция выполнена</div>
+        </div>
+
+        <div class="amount">+ {{AMOUNT}} ₽</div>
+
+        <div class="divider"></div>
+
+        <table>
+            <tr>
+                <td class="label">Получатель</td>
+                <td class="value">{{NAME}}</td>
+            </tr>
+            <tr>
+                <td class="label">Номер телефона</td>
+                <td class="value">{{PHONE}}</td>
+            </tr>
+            <tr>
+                <td class="label">Сумма</td>
+                <td class="value">{{AMOUNT}} ₽</td>
+            </tr>
+            <tr>
+                <td class="label">Дата и время</td>
+                <td class="value">{{DATE}}</td>
+            </tr>
+            <tr>
+                <td class="label">Банк получателя</td>
+                <td class="value">{{BANK}}</td>
+            </tr>
+            <tr>
+                <td class="label">Идентификатор операции</td>
+                <td class="value">{{OPERATION_ID}}</td>
+            </tr>
+            <tr>
+                <td class="label">Описание операции</td>
+                <td class="value">Внешний перевод по номеру телефона {{PHONE}}</td>
+            </tr>
+            <tr>
+                <td class="label">Счет списания</td>
+                <td class="value">000000000000****0000</td>
+            </tr>
+            <tr>
+                <td class="label">Квитанция №</td>
+                <td class="value">{{RECEIPT_NUM}}</td>
+            </tr>
+        </table>
+
+        <div class="footer"> </div>
+    </div>
 </body>
 </html>
