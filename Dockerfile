@@ -5,6 +5,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 FROM eclipse-temurin:17-jre-alpine
+RUN apk add --no-cache ttf-dejavu
 WORKDIR /app
 COPY --from=build /app/target/joke-bot-1.0.jar app.jar
 CMD ["java", "-jar", "app.jar"]
