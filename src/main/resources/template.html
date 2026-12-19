@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <style>
+        @font-face {
+            font-family: 'CustomFont';
+            src: url('font.ttf');
+        }
+        body {
+            font-family: 'CustomFont', sans-serif;
+            width: 320px;
+            border: 2px dashed #444;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+        .watermark {
+            color: #d32f2f;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid #d32f2f;
+            padding: 6px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+        h2 {
+            text-align: center;
+            margin: 5px 0 15px 0;
+            color: #2e7d32;
+        }
+        .row {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .amount {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">СУВЕНИРНЫЙ ЧЕК / НЕ ЯВЛЯЕТСЯ ПЛАТЕЖНЫМ ДОКУМЕНТОМ</div>
+    <h2>БАНК «МЕЧТА»</h2>
+    <div class="amount">+ {{AMOUNT}} ₽</div>
+    <div class="row"><strong>Получатель:</strong> {{NAME}}</div>
+    <div class="row"><strong>Дата и время:</strong> {{DATE}}</div>
+    <div class="row"><strong>Статус:</strong> Успешный розыгрыш</div>
+</body>
+</html>
