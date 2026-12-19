@@ -42,22 +42,31 @@ public class Main extends TelegramLongPollingBot {
             long chatId = update.getMessage().getChatId();
 
             if (text.equals("/start")) {
-                sendText(chatId, "Привет! Напиши данные через запятую:\nФИО, Сумма\n\nПример:\nИванов Иван Иванович, 1 000 000");
+                sendText(chatId, "Привет! Отправь 5 параметров через запятую:\n" +
+                        "ФИО, Номер, Сумма, Дата, Банк\n\n" +
+                        "Пример:\nИванов Иван Иванович, +7 (999) 123-45-67, 1 000 000, 19.12.2026 19:30, Банк Мечта\n\n" +
+                        "(Вместо даты можно написать слово «авто», чтобы подставилось текущее время)");
                 return;
             }
 
             String[] parts = text.split(",");
-            if (parts.length < 2) {
-                sendText(chatId, "Ошибка! Напиши через запятую: ФИО, Сумма");
+            if (parts.length < 5) {
+                sendText(chatId, "Ошибка! Нужно указать 6 значений через запятую:\nФИО, Номер, Сумма, Дата, Банк");
                 return;
             }
 
             String name = parts[0].trim();
-            String amount = parts[1].trim();
-            String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
+            String phone = parts[1].trim();
+            String amount = parts[2].trim();
+            String date = parts[3].trim();
+            String bank = parts[4].trim();
+
+            if (date.equalsIgnoreCase("авто")) {
+                date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
+            }
 
             try {
-                File pdfFile = generatePdf(name, amount, date);
+                File pdfFile = generatePdf(name, phone, amount, date, bank);
                 SendDocument doc = new SendDocument();
                 doc.setChatId(chatId);
                 doc.setDocument(new InputFile(pdfFile, "chek.pdf"));
@@ -70,13 +79,15 @@ public class Main extends TelegramLongPollingBot {
         }
     }
 
-    private File generatePdf(String name, String amount, String date) throws Exception {
+    private File generatePdf(String name, String phone, String amount, String date, String bank) throws Exception {
         InputStream is = getClass().getClassLoader().getResourceAsStream("template.html");
         String html = new String(is.readAllBytes(), StandardCharsets.UTF_8);
 
         html = html.replace("{{NAME}}", name)
+                   .replace("{{PHONE}}", phone)
                    .replace("{{AMOUNT}}", amount)
-                   .replace("{{DATE}}", date);
+                   .replace("{{DATE}}", date)
+                   .replace("{{BANK}}", bank);
 
         String baseUrl = getClass().getClassLoader().getResource("template.html").toString();
 
